@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JLUer人格测试 | 发现吉大校园中的你~</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+    :root {
+      --light-purple: #f3e9ff;
+      --main-purple: #9165e0;
+      --dark-purple: #6a44b3;
+      --darker-purple: #4b3185;
+      --white: #ffffff;
+      --gray-text: #555;
+      --hide-color: #efe6fb;
+    }
+    body {
+      background-color: var(--light-purple);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .home {
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      padding: 50px 30px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(145, 101, 224, 0.12);
+      display: block;
+    }
+    .home .title {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--darker-purple);
+      margin-bottom: 14px;
+    }
+    .home .subtitle {
+      font-size: 18px;
+      color: var(--dark-purple);
+      margin-bottom: 32px;
+    }
+    .home .desc {
+      font-size: 16px;
+      color: var(--gray-text);
+      line-height: 1.7;
+      margin-bottom: 45px;
+    }
+    .start-btn {
+      padding: 16px 48px;
+      background: var(--dark-purple);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .start-btn:hover {
+      background: var(--darker-purple);
+      transform: translateY(-2px);
+    }
+    .tips {
+      margin-top: 24px;
+      font-size: 14px;
+      color: #999;
+    }
+    .quiz {
+      max-width: 680px;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      padding: 50px 40px;
+      box-shadow: 0 8px 30px rgba(145, 101, 224, 0.15);
+      display: none;
+    }
+    .progress {
+      height: 7px;
+      background: #f0e6ff;
+      border-radius: 10px;
+      margin-bottom: 35px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--main-purple);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .question {
+      font-size: 23px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .option {
+      padding: 18px 24px;
+      border: 2px solid #f0e6ff;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+      color: #333;
+    }
+    .option:hover {
+      border-color: var(--main-purple);
+      background: #f9f4ff;
+    }
+    .option.selected {
+      background: var(--dark-purple);
+      color: white;
+      border-color: var(--dark-purple);
+    }
+    .counter {
+      font-size: 14px;
+      color: #888;
+      text-align: right;
+      margin-bottom: 20px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .page-btn {
+      padding: 10px 24px;
+      background: var(--light-purple);
+      color: var(--dark-purple);
+      border: 1px solid var(--main-purple);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: #eee;
+      border-color: #ccc;
+      color: #999;
+    }
+    .page-btn:hover:not(:disabled) {
+      background: var(--main-purple);
+      color: #fff;
+    }
+    .tip-text {
+      text-align: center;
+      color: #e53e3e;
+      font-size: 15px;
+      margin: 12px 0;
+      height: 20px;
+    }
+    .result {
+      text-align: center;
+      padding: 30px 20px;
+      display: none;
+    }
+    .result h2 {
+      font-size: 28px;
+      color: var(--darker-purple);
+      margin-bottom: 10px;
+    }
+    .result .tag {
+      display: inline-block;
+      padding: 7px 16px;
+      background: #f0e6ff;
+      color: var(--dark-purple);
+      border-radius: 20px;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .result p {
+      font-size: 17px;
+      color: #555;
+      line-height: 1.7;
+    }
+    .restart {
+      margin-top: 28px;
+      padding: 13px 36px;
+      background: var(--dark-purple);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .restart:hover {
+      background: var(--darker-purple);
+    }
+    .admin-enter {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 6px;
+      color: var(--hide-color);
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="home" id="home">
+  <h1 class="title">JLUer人格测试</h1>
+  <p class="subtitle">用最简单的方式，发现校园中的你</p>
+  <p class="desc">
+    这是一个轻松的性格测评，不需要思考太久，凭借第一直觉选择即可。<br>
+    完成所有题目后，你将获得专属于你的JLUer人格报告。
+  </p>
+  <button class="start-btn" onclick="startTest()">开始测试</button>
+  <p class="tips">全程约 2 分钟 | 无需登录 | 本地体验</p>
+</div>
+<div class="quiz" id="quiz">
+  <div class="progress">
+    <div class="progress-bar" id="progress"></div>
+  </div>
+  <div class="counter" id="counter"></div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div class="tip-text" id="tipText"></div>
+  <div class="btn-group">
+    <button class="page-btn" id="prevBtn" onclick="prevQuestion()">上一题</button>
+    <button class="page-btn" id="nextBtn" onclick="nextQuestion()">下一题</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <h2 id="rName"></h2>
+  <div class="tag" id="rTag"></div>
+  <p id="rDesc"></p>
+  <button class="restart" onclick="backToHome()">返回首页</button>
+</div>
+<a href="admin.html" target="_blank" class="admin-enter">admin_secret_entry</a>
+
+<script>
+const campuses = ["前卫南区","前卫北区","南岭校区","南湖校区","朝阳校区","和平校区"];
+const questions = [
+  {q:"你所在的校区是？",type:"campus",a:campuses},
+  {q:"没课的下午，你更想怎么度过？",type:"p",a:["约搭子逛街、去日新楼逛吃，好幸福","独自散步闲逛，享受安静晚风","直接回宿舍躺平、放松放空","去操场运动流汗，释放活力"],score:[8,6,7,16]},
+  {q:"日常上课，你觉得教室、教学楼的硬件用着舒服吗？",type:"s",a:["特别舒服，设施齐全完好，功能齐全","还行，有一些小毛病有但不影响","凑合吧，偶尔会遇到老旧损坏","不太好用，设备有点影响上课"],cate:"edu",name:"教学基础建设"},
+  {q:"小组合作时，你通常会？",type:"p",a:["主动统筹安排，操心集体事务","安静做事，服从安排，不抢风头低调配合","专注自己任务，理性高效完成","活跃气氛，和同学轻松聊天互动"],score:[2,11,4,8]},
+  {q:"平时自习、复习，学校图书馆和自习室够你用吗？",type:"s",a:["完全够用，环境安静座位充足","基本够用，高峰期稍微紧张","不太够用，人多抢座很常见","很紧张，想学习经常没地方去"],cate:"edu",name:"图书馆自习室资源"},
+  {q:"周末空闲一整天，你的常态是？",type:"p",a:["出门运动、打球、健身","宅在宿舍刷手机、打游戏度日","泡图书馆自习，努力学习","随性发呆，怎么舒服怎么来"],score:[16,15,14,11]},
+  {q:"写论文、查资料时，学校的线上文献库、电子资源给力吗？",type:"s",a:["超够用，查找方便资源很全","还行，大部分需求都能满足","一般，很多文献找不到或受限","不太好用，资源少还经常打不开"],cate:"edu",name:"文献电子资源"},
+  {q:"每天一睁眼，脑子里第一件事是？",type:"p",a:["今天三餐吃什么，好好犒劳自己","梳理今日任务，规划学习与进度","再躺一会儿","刷刷手机，快速进入清醒状态"],score:[1,5,12,15]},
+  {q:"当你学习吃力、跟不上课程时，学校的帮扶渠道能帮到你吗？",type:"s",a:["帮助很大，渠道多也好申请","有点作用，主动找就能获得帮助","没怎么了解，宣传很少","基本感受不到呢"],cate:"edu",name:"学业帮扶渠道"},
+  {q:"面对课余生活，你更在意？",type:"p",a:["吃得舒服、过得安逸，主打享受","晚霞、风景、氛围感，追求生活质量","充实提升，不让时间白白浪费","轻松自在，不用考虑太多琐事"],score:[13,3,5,11]},
+  {q:"综合来看，你对目前的课程安排、老师讲课体验感觉如何？",type:"s",a:["特别满意，节奏合理干货足","整体不错，少数课程一般般","中规中矩，有些课比较无聊","不太满意，安排不合理体验不太好"],cate:"edu",name:"课程与授课体验"},
+  {q:"心情不好、感到烦恼时，你会？",type:"p",a:["大吃一顿，用美食治愈坏情绪","刷短视频、打游戏转移注意力","自己胡思乱想，情绪来回内耗","独自散步散心，慢慢消化情绪"],score:[1,15,9,6]},
+  {q:"天天在学校吃饭，你对食堂饭菜、价格和卫生还满意吗？",type:"s",a:["超满意，选择多还实惠干净","还算不错，日常吃饭没问题","一般般，价格偏高、口味普通","不太满意，体验一般不想常去"],cate:"social",name:"食堂餐饮服务"},
+  {q:"看到室友或集体遇到麻烦，你会？",type:"p",a:["忍不住操心，主动帮忙兜底解决","理性分析问题，客观给出建议","温柔安慰，共情照顾对方情绪","不多插手，做好自己顺其自然"],score:[2,4,10,11]},
+  {q:"你觉得学校奖学金、助学金的评选规则透明好理解吗？",type:"s",a:["特别透明，规则清楚很公平","还算公开，整体比较合理","有点模糊，信息更新很慢","不太透明，看不懂也不好申请"],cate:"social",name:"奖助学金评选"},
+  {q:"做重要选择时，你更依靠？",type:"p",a:["心软共情，跟着感觉与善意走","理性权衡利弊，冷静客观判断","随性随缘，不想纠结太多","一时兴趣，怎么开心怎么选"],score:[10,4,11,15]},
+  {q:"你怎么看待学校的勤工助学岗位，数量和待遇靠谱吗？",type:"s",a:["岗位不少，待遇合理很靠谱","数量一般，想找还是能找到","岗位不多，竞争特别激烈","岗位很少，管理一般"],cate:"social",name:"勤工助学岗位"},
+  {q:"团队合作里，你的相处模式是？",type:"p",a:["照顾所有人情绪，迁就集体氛围","做事干脆利落，优先效率结果","认真严谨，注重细节和质量","随和佛系，不争抢不计较"],score:[7,16,4,11]},
+  {q:"住在宿舍里，你对寝室环境、水电、维修服务感觉怎么样？",type:"s",a:["住着很舒服，报修处理很快","整体OK，小问题处理也算及时","勉强接受，设施旧、维修慢","体验不好，问题多还没人管"],cate:"social",name:"宿舍后勤维修"},
+  {q:"面对作业DDL，你的真实状态？",type:"p",a:["提前做完规划，绝不临时赶工","极限拖延，最后一晚突击赶工","边玩边做，劳逸结合慢慢磨","能凑合就凑合，心态超级稳"],score:[5,12,15,11]},
+  {q:"日常小病小痛，你觉得校医院方便、够用、靠谱吗？",type:"s",a:["很方便，日常看病完全够用","可以，简单小病可以解决","比较局限，一些问题看不了","基本不去，实用性不高"],cate:"medical",name:"校医院医疗服务"},
+  {q:"你的日常作息更贴近？",type:"p",a:["规律自律，早睡早起，安排满满","昼夜随性，作息飘忽全看心情","熬夜常驻，白天特困无精神","碎片时间与手机、电脑相伴"],score:[14,11,12,15]},
+  {q:"关于大学生医保、报销流程，你觉得好懂、好办吗？",type:"s",a:["流程简单，政策讲得很明白","不算复杂，稍微了解就能办","有点麻烦，看不懂流程","非常繁琐，完全搞不明白"],cate:"medical",name:"医保报销流程"},
+  {q:"对待一日三餐，你的态度是？",type:"p",a:["认真研究美食，探店干饭第一名","随便凑合，吃饱就行不挑剔","经常点外卖，懒人干饭更舒服","简单解决，优先节省学习时间"],score:[1,11,13,5]},
+  {q:"你在校园里，容易看到急救箱、应急医疗设备吗？",type:"s",a:["随处可见，安全感拉满","关键地方都有，还算安心","很少见到，只有零星几个","几乎没见过，基本没有配备"],cate:"medical",name:"校园应急医疗配置"},
+  {q:"面对班级、宿舍各类集体事务？",type:"p",a:["主动上心爱操心，习惯性担当负责","事不关己，专注自己的小世界","随缘配合，不主动也不拒绝","尽量躲开，不想被琐事束缚"],score:[2,6,9,7]},
+  {q:"你了解学校的心理咨询、情绪疏导这类心理服务吗？",type:"s",a:["很了解，需要时随时能求助","知道有，有需要可以预约","听说过，但活动少、不了解","完全不清楚，几乎没普及"],cate:"medical",name:"心理咨询心理服务"},
+  {q:"路过吉大湖边、晚霞小路、漂亮风景，你会？",type:"p",a:["停下脚步欣赏，拍照记录浪漫","快步赶路，直奔目的地不逗留","边走边发呆，享受独处放空","低头刷手机，完全注意不到美景"],score:[3,5,6,15]},
+  {q:"课余大部分空闲时间，你会用来？",type:"p",a:["泡实验室、查文献、钻研专业","埋头学习刷题，不断提升自己","运动健身，释放压力保持活力","宅宿舍放松，怎么舒服怎么来"],score:[4,14,16,7]},
+  {q:"面对绩点、竞赛、自我提升，你的想法？",type:"p",a:["全力冲刺，主动内卷持续变强","佛系看待，够用就行不内卷","偶尔努力，时常摆烂反复横跳","顺其自然，更在意当下快乐"],score:[5,11,9,1]},
+  {q:"吃饭、上课、散步时，你更喜欢？",type:"p",a:["一个人行动，自由洒脱不迁就","必须要有搭子，结伴才有安全感","偶尔结伴，偶尔独处随心切换","快速走完流程，不纠结社交"],score:[6,8,9,5]},
+  {q:"下课后没课的第一秒钟，你会？",type:"p",a:["火速冲回寝室，躺平打游戏休息","直奔图书馆，继续安静学习","校园闲逛散步，慢慢放松心情","去操场运动，消耗多余精力"],score:[7,14,3,16]},
+  {q:"你平时待人接物的整体状态？",type:"p",a:["热情外放元气满满，走到哪都热闹","冷淡内敛情绪平稳，安静不爱热闹","温柔心软，容易共情照顾别人","专注自我，不太在意他人眼光"],score:[8,11,10,6]},
+  {q:"形容你的性格，最合适的是？",type:"p",a:["时而努力时而摆烂，多面又矛盾","稳定专一，生活节奏一成不变","积极向上，永远自律清醒","随性佛系，凡事不纠结不内耗"],score:[9,11,5,13]},
+  {q:"在校园偶遇流浪小猫，你会？",type:"p",a:["主动停下投喂，温柔呵护","远远多看两眼，心生喜爱","正常路过，不会刻意关注","快速走开，避免麻烦牵绊"],score:[10,3,4,6]},
+  {q:"面对校园内卷、矛盾、焦虑纷争，你会？",type:"p",a:["看淡一切，情绪平稳不争不抢","容易被影响，心情起伏明显","默默发力，用努力对抗焦虑","躲进小世界，屏蔽外界纷扰"],score:[11,9,5,15]},
+  {q:"提到早八课，你的第一反应？",type:"p",a:["极度抗拒，早起直接破防","完全适应，早起上课无压力","勉强坚持，全靠意志力硬撑","边上课边神游，主打凑合"],score:[12,5,7,15]},
+  {q:"日常解决一日三餐，你的习惯是？",type:"p",a:["常年依赖外卖，懒得排队跑食堂","深耕各大食堂，发掘校园美食","简单凑合，三餐一切从简","规律吃饭，注重健康作息"],score:[13,1,11,16]},
+  {q:"没课闲暇，你最常待的地方？",type:"p",a:["常驻图书馆，安静自习沉淀自己","死守宿舍楼，宅居放松最舒服","操场运动，挥洒汗水解压","校园小路闲逛，捕捉风景晚风"],score:[14,7,16,3]},
+  {q:"碎片化课间、排队、零碎时间，你会？",type:"p",a:["刷手机打游戏，沉浸电子世界","放空发呆，简单放松大脑","刷题背书，利用碎片内卷","观察四周，发现校园小美好"],score:[15,11,5,3]},
+  {q:"课余解压放松，你的首选方式？",type:"p",a:["打球运动、跑步健身流汗","宅宿舍躺平安静休息","逛吃美食，治愈所有坏心情","独处散步，远离人群放空"],score:[16,7,1,6]},
+  {q:"看待自己的大学生活，你更像？",type:"p",a:["多面混搭，可卷可摆可静可动","规律简单，生活稳定单一","积极进取，持续稳步成长","随性自在，舒服开心最重要"],score:[9,11,5,1]}
+];
+
+const personalities = [
+  "",
+  {name:"干饭人",tag:"人间烟火收集家",desc:"睁开眼睛之后，你就开始琢磨今天该吃什么。逛遍吉大各大食堂、日新楼美食区和大学城小吃街，早已是你的日常。你从不敷衍每一餐，认真对待烟火日常，味蕾敏锐又挑剔。只要吃上一顿热乎饭菜，再多课业压力都能瞬间消散。看似简简单单只为吃喝，其实你对生活抱有极高的热情，擅长从细碎美食里捕获幸福感。不内卷、不焦虑，心态松弛又通透。在吉大的求学时光里，你用三餐治愈情绪，以美食点缀日常，把普通的大学生活过得热气腾腾，鲜活又知足。"},
+  {name:"班委",tag:"温柔兜底担当者",desc:"你不一定担任班级职务，但骨子里极强的责任心，总会让你下意识多操心、多担当。团队合作主动补位，宿舍相处懂得包容，看到问题不会视而不见，习惯性为身边人和集体兜底。穿梭在教学楼、宿舍楼与校园各处，别人忽略的细节，总能被你妥善顾及。很多额外的忙碌都是自找的，可你很少抱怨委屈。这份爱操心的特质，藏着细腻的共情与成熟的格局。踏实靠谱、温柔包容，是你不变的标签。在吉大集体生活中，你默默托举身边人，用责任感悄悄发光。"},
+  {name:"文青",tag:"校园浪漫捕捉者",desc:"吉大的林荫小路、黄昏晚霞、湖畔晚风与街边路灯，总能轻易触动你的内心。你不喜欢喧闹扎堆，更偏爱一个人漫步校园，安静感受周遭的氛围感。比起快餐式的热闹，你更享受独处的留白与精神自由，习惯用自己的方式记录生活碎片。心思细腻敏感，共情力出众，总能发现旁人错过的温柔与浪漫。看似清冷安静，实则内心丰盈柔软，拥有超强的情绪自愈能力。在快节奏的校园里，你守住独有的诗意步调，温柔且清醒，浪漫且独立。"},
+  {name:"深造er",tag:"安静深耕学术派",desc:"泡在实验室、研读文献、反复调试实验数据，早已是你大学生活的主旋律。你耐得住科研的枯燥重复，扛得住课题推进的压力，习惯沉下心长期深耕。不热衷无效社交，也不爱跟风凑热闹，比起闲聊玩乐，你更愿意把时间投入专业提升。理性严谨是你的底色，做事专注较真，逻辑清晰缜密。旁人觉得你的生活单调乏味，殊不知你目标明确、耐力出众，拥有厚积薄发的沉淀力量。扎根吉大浓厚的学术氛围，默默蓄力前行，是低调又硬核的潜力强者。"},
+  {name:"卷王",tag:"自律上进领跑者",desc:"高度自律早已刻进你的习惯里，早八自习、晚间刷题、竞赛备考、规划履历，你的生活始终稳步向前。你不会被周围的松弛氛围裹挟，始终清楚自己的目标，合理规划每一段碎片时间。旁人觉得你太过拼命，只有你知道，努力只是为了掌控自己的未来。抗压能力出众，执行力拉满，面对竞争从不怯场。你拒绝盲目内耗，只专注自我成长，一步一个脚印稳步进阶。在吉大的成长赛道上，你以坚持为底气，持续向上，活成自带光芒的上进代表。"},
+  {name:"独行者",tag:"自由独处浪漫家",desc:"偌大的吉大校园里，你格外享受一个人的自在步调。独自上课、独自自习、独自走完回寝的小路，对你而言，独处从来不是孤独，而是难得的松弛。你不愿强行融入不合拍的圈子，社交极简、边界感清晰，从不刻意迎合他人。不用迁就别人的节奏，不用勉强自己合群，情绪完全自给自足。你的内心独立又强大，想法清醒通透，远离人情内耗与无效热闹。安静穿梭在教学楼与校园之间，洒脱从容，不慌不忙，活成最舒服自在的模样。"},
+  {name:"寝室重度依恋者",tag:"宿舍避风港常驻选手",desc:"寝室就是你在吉大最安心的避风港，只要没课，第一反应就是冲回宿舍放松休息。躺床补觉、联机打游戏、追剧放空，填满了你所有课余闲暇。你不爱四处奔波闲逛，也不热衷繁杂的集体活动，宅在寝室才是最治愈的状态。外面再热闹，也比不上自己的小床安稳舒服。看似慵懒宅居，实则你很懂得劳逸结合，擅长给自己减压放松。归属感极强，性格温和松弛，在宿舍的小小天地里卸下所有疲惫，安稳又惬意地度过校园日常。"},
+  {name:"天选PP人",tag:"高能量热忱小太阳",desc:"你是天生的热忱型选手，浑身充满高能量，对校园一切新鲜事物都抱有满满的好奇心。待人真诚热烈，表达欲充沛，走到哪里都能活跃气氛，自带超强感染力。乐于交友、勇于尝试，对待爱好和生活永远全身心投入。你从不压抑自身情绪，性格开朗外放，总能用乐观和热情温暖身边的人。看似活泼外放，内心却纯粹柔软，共情细腻，懂得照顾他人感受。行走在吉大的各个角落，你以热忱拥抱日常，元气常驻，鲜活又亮眼。"},
+  {name:"成分最复杂之人",tag:"多面矛盾灵魂体",desc:"没有任何单一标签能够定义你，你的人格立体又矛盾，自带独特魅力。时而埋头苦学专注提升，时而躺平摆烂放空自我；时而社牛健谈玩转社交，时而沉默寡言封闭内心。理性与感性无缝切换，爱好多元跨度极大，思维跳脱脑洞十足。你不受刻板规则束缚，接纳自己所有的多面性，适应力极强，能轻松适配各种校园场景。看似捉摸不定，实则思想通透、包容度高。在吉大多元的环境里自由生长，灵魂饱满有趣，独一无二。"},
+  {name:"猫猫守护者",tag:"温柔善意治愈家",desc:"路过宿舍楼下、校园树丛与僻静小路，你总会下意识留意流浪小猫的身影。内心天生柔软善良，见不得弱小孤单，常常主动投喂、默默守护这些小生命。哪怕学业再忙碌，也会抽出碎片时间关心猫咪近况，用细碎善意温暖校园角落。你的共情力格外出众，心思细腻温柔，自带治愈气场。善待小动物的温柔，藏着你骨子里的纯粹与善良。从不刻意张扬，只是默默付出爱意，让吉大的每个角落，都多了一份温暖与温柔。"},
+  {name:"树人",tag:"情绪稳定佛系选手",desc:"你就像一棵安静生长的树，情绪平稳淡然，极少有大起大落的波动。每日往返教室、食堂与宿舍，日子简单平淡，不争不抢、不慌不忙。外界的内卷焦虑、攀比纷争，很难打乱你的节奏，顺其自然就是你的生活准则。性格低调内敛，不爱争执计较，待人处事温和佛系。看似平淡寡言，实则内心安稳通透，拥有顶级的情绪稳定力。在浮躁的校园环境里，你不追名逐利，慢慢沉淀、安静扎根，以平和从容的姿态，安稳度过大学生活。"},
+  {name:"早八破防人",tag:"早起特困代言人",desc:"早八绝对是你大学四年跨不过去的难关，熬夜自由搭配早起崩溃，早已成为你的循环日常。被闹钟强行唤醒，顶着困倦赶往教学楼，课上眼皮打架、精神掉线，都是你的真实写照。你天生贪恋睡眠，极度抗拒早起，每一个清冷的早八清晨，都是你的破防瞬间。虽然天天吐槽课表，却从不无故旷课，咬牙坚持完成每一项学业任务。自带幽默自嘲属性，擅长苦中作乐，完美复刻 JLUer 的真实日常，接地气又格外可爱。"},
+  {name:"外卖会员",tag:"便捷生活大师",desc:"你早已解锁外卖终身 VIP 模式，能点外卖绝不挤食堂，轻松拿捏舒适法则。熟知大学城周边各类美食店铺，三餐一键下单，省去排队赶路的麻烦。能不动就不动，拒绝多余奔波，慵懒省事是你的生活标配。看似随性懒散，其实你很懂生活，善于简化日常琐事，把更多时间留给放松休息。口味丰富挑剔，擅长发掘宝藏美食，把宅寝生活打理得有滋有味。在吉大的校园里，以外卖解锁便捷日常，松弛安逸，自在随心。"},
+  {name:"图书管理员",tag:"书香沉静自律者",desc:"图书馆是你在吉大的第二栖息地，只要有空，你总会第一时间奔赴这片安静天地。远离操场、商业街的喧闹，沉浸在书香与自习氛围中，沉心刷题、阅读、精进自我。你耐得住寂寞，定力十足，习惯在安静环境里沉淀成长。不跟风浮躁娱乐，不参与无效扎堆，始终以自我提升为重心。专注力超强，性子沉稳内敛，日复一日默默努力。在安静的书页之间悄悄蓄力，稳步变强，用自律和坚持，沉淀出更好的自己。"},
+  {name:"电子人",tag:"线上世界沉迷玩家",desc:"课余时间里，手机和电子设备就是你形影不离的快乐源泉。闲暇时刻刷短视频、逛社交平台、联机打游戏，早已成为你的日常放松方式。无论是课间休息、宿舍宅居，还是碎片空档，你总能沉浸在电子世界里消磨时光，短暂逃离学业压力。你拥有自己的线上小圈子，网络爱好丰富，总能找到专属乐趣。看似沉迷电子生活，其实你观察力灵活、脑洞丰富，很擅长在碎片化娱乐里调节情绪。在吉大平淡的两点一线生活中，电子世界是你的情绪缓冲带，帮你舒缓压力，收获简单又直接的快乐。"},
+  {name:"金牌运动员",tag:"热血活力运动强者",desc:"以汗水浇灌热爱，奔跑不止，永远自带阳光与少年意气。热爱运动、坚持锻炼，习惯用运动释放压力、调节状态。活力满满、精力充沛，抗压能力强，永远元气在线。不喜欢久坐躺平，向往户外与汗水，在运动中收获自由与治愈。性格开朗坦荡，行动力强，热爱鲜活热烈的生活方式。在吉大校园里，你以运动为底色，保持热血与热爱，活出健康、阳光、洒脱的青春模样。"}
+];
+
+let current = 0;
+let userCampus = "";
+const answers = Array(questions.length).fill(null);
+const home = document.getElementById("home");
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+const progress = document.getElementById("progress");
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const counterEl = document.getElementById("counter");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const tipText = document.getElementById("tipText");
+
+function startTest() {
+  home.style.display = "none";
+  quiz.style.display = "block";
+  renderQuestion();
+}
+
+function renderQuestion() {
+  tipText.innerText = "";
+  const q = questions[current];
+  progress.style.width = (current / questions.length) * 100 + "%";
+  counterEl.innerText = `${current + 1}/${questions.length}`;
+  questionEl.innerText = q.q;
+  optionsEl.innerHTML = "";
+  prevBtn.disabled = current <= 0;
+  checkNextBtnStatus();
+  q.a.forEach((text, i) => {
+    const div = document.createElement("div");
+    div.className = "option";
+    div.innerText = text;
+    if(answers[current] === i){
+      div.classList.add("selected");
+    }
+    div.onclick = () => select(i, div);
+    optionsEl.appendChild(div);
+  });
+}
+
+function checkNextBtnStatus(){
+  nextBtn.disabled = answers[current] === null;
+}
+
+function prevQuestion(){
+  if(current > 0){
+    current--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion(){
+  if(answers[current] === null){
+    tipText.innerText = "请先选择一个选项再继续";
+    return;
+  }
+  if(questions[current].type === "campus"){
+    userCampus = questions[current].a[answers[current]];
+  }
+  if(current < questions.length - 1){
+    current++;
+    renderQuestion();
+  }else{
+    calcResult();
+  }
+}
+
+function select(idx, el) {
+  document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+  el.classList.add("selected");
+  answers[current] = idx;
+  checkNextBtnStatus();
+  setTimeout(() => { nextQuestion(); }, 300);
+}
+
+function calcResult() {
+  const score = Array(17).fill(0);
+  const surveyData = [];
+  questions.forEach((q, i) => {
+    if (q.type === "p" && answers[i] != null) {
+      const p = q.score[answers[i]];
+      if (p) score[p]++;
+    }
+    if (q.type === "s" && answers[i] != null) {
+      surveyData.push({
+        name: q.name,
+        cate: q.cate,
+        val: answers[i] + 1,
+        campus: userCampus
+      });
+    }
+  });
+  let max = 1;
+  for(let i=2;i<=16;i++){
+    if(score[i] > score[max]) max = i;
+  }
+  saveData(max, surveyData, userCampus);
+  showResult(max);
+}
+
+function showResult(type) {
+  quiz.style.display = "none";
+  result.style.display = "block";
+  const p = personalities[type];
+  document.getElementById("rName").innerText = p.name;
+  document.getElementById("rTag").innerText = p.tag;
+  document.getElementById("rDesc").innerText = p.desc;
+}
+
+// 云端收集 + 本地兼容
+function saveData(type, surveyList, campus) {
+  const def = '{"person":[],"survey":[]}';
+  const data = JSON.parse(localStorage.getItem("jlu_data") || def);
+  data.person.push({type, campus, time: new Date().toLocaleString()});
+  data.survey.push(...surveyList);
+  localStorage.setItem("jlu_data", JSON.stringify(data));
+
+  const personName = personalities[type].name;
+  fetch("https://jlu-test.deno.dev/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ campus, personality: personName, survey: surveyList, time: new Date().toLocaleString() })
+  }).catch(()=>{});
+}
+
+function backToHome() {
+  location.reload();
+}
+</script>
+</body>
+</html>
